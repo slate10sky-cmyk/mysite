@@ -475,12 +475,14 @@ h3 {
   z-index: 50;
   visibility: hidden;
   opacity: 0;
+  pointer-events: none;
   transition: opacity .22s ease, visibility .22s ease;
 }
 
 .consent-modal.is-open {
   visibility: visible;
   opacity: 1;
+  pointer-events: auto;
 }
 
 .consent-modal__backdrop {
