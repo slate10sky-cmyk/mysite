@@ -189,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const redirectToTarget = (redirect) => {
-    window.open(redirect.url, "_blank", "noopener,noreferrer");
+    window.location.href = redirect.url;
   };
 
   const persistConsentAndRedirect = async (redirect, overrides = {}) => {
@@ -217,8 +217,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const redirect = { url, target };
 
       if (isConsentActual()) {
-        event.preventDefault();
-        persistConsentAndRedirect(redirect);
         return;
       }
 
