@@ -693,9 +693,29 @@ h3 {
   .footer-row { flex-direction: column; }
   .footer-links { gap: 8px 14px; }
   
-  .consent-modal { padding: 14px; }
+  .consent-modal {
+    padding: max(10px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  }
+
   .consent-modal__dialog {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 22px 18px;
     border-radius: 22px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .actions-modal {
+    position: sticky;
+    bottom: -1px;
+    z-index: 2;
+    margin: 4px -18px -22px;
+    padding: 14px 18px max(18px, env(safe-area-inset-bottom));
+    background: rgba(214, 128, 28, 0.72);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 }
